@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Звукопад FM — Онлайн-радио</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1a0b2e, #3b1c63);
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        .player-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            max-width: 360px;
+            width: 90%;
+        }
+        h1 { margin: 0 0 10px; font-size: 28px; letter-spacing: 1px; }
+        p { margin: 0 0 20px; color: #d1c4e9; font-size: 14px; }
+        audio { width: 100%; outline: none; margin-top: 10px; }
+        button {
+            background: #ff4081;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="player-card">
+        <h1>ЗВУКОПАД FM</h1>
+        <p id="track-name">Эфир: Трек 1</p>
+        <audio id="radio" controls src="1.mp3"></audio>
+        <br>
+        <button onclick="nextTrack()">Следующий трек ⏭</button>
+    </div>
+
+    <script>
+        const tracks = ["1.mp3", "2.mp3"];
+        let current = 0;
+        const audio = document.getElementById("radio");
+        const label = document.getElementById("track-name");
+
+        function nextTrack() {
+            current = (current + 1) % tracks.length;
+            audio.src = tracks[current];
+            label.textContent = "Эфир: Трек " + (current + 1);
+            audio.play();
+        }
+
+        audio.addEventListener("ended", nextTrack);
+    </script>
+</body>
+</html>
