@@ -25,7 +25,7 @@
             width: 90%;
         }
         h1 { margin: 0 0 10px; font-size: 28px; letter-spacing: 1px; }
-        p { margin: 0 0 20px; color: #d1c4e9; font-size: 14px; }
+        p { margin: 0 0 20px; color: #d1c4e9; font-size: 16px; }
         audio { width: 100%; outline: none; margin-top: 10px; }
         button {
             background: #ff4081;
@@ -42,22 +42,25 @@
 <body>
     <div class="player-card">
         <h1>ЗВУКОПАД FM</h1>
-        <p id="track-name">Эфир: Трек 1</p>
-        <audio id="radio" controls src="1.mp3"></audio>
+        <p id="track-name">Эфир: Вдох на двоих</p>
+        <audio id="radio" controls src="Вдох на двоих.mp3"></audio>
         <br>
         <button onclick="nextTrack()">Следующий трек ⏭</button>
     </div>
 
     <script>
-        const tracks = ["1.mp3", "2.mp3"];
+        const tracks = [
+            { file: "Вдох на двоих.mp3", title: "Вдох на двоих" },
+            { file: "Акварелями на простынях.mp3", title: "Акварелями на простынях" }
+        ];
         let current = 0;
         const audio = document.getElementById("radio");
         const label = document.getElementById("track-name");
 
         function nextTrack() {
             current = (current + 1) % tracks.length;
-            audio.src = tracks[current];
-            label.textContent = "Эфир: Трек " + (current + 1);
+            audio.src = tracks[current].file;
+            label.textContent = "Эфир: " + tracks[current].title;
             audio.play();
         }
 
