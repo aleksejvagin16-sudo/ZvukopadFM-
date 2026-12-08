@@ -1,70 +1,120 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Звукопад FM — Онлайн-радио</title>
+    <title>Звукопад FM — Онлайн-радио ИИ-музыки</title>
     <style>
         body {
             margin: 0;
-            height: 100vh;
+            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            background: linear-gradient(135deg, #1a0b2e, #3b1c63);
+            background: url("fon.jpg") no-repeat center center / cover;
             color: #ffffff;
             font-family: Arial, sans-serif;
             text-align: center;
+            padding: 15px;
+            box-sizing: border-box;
         }
         .player-card {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 40px 30px;
-            border-radius: 20px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-            max-width: 360px;
-            width: 90%;
+            background: rgba(20, 10, 40, 0.82);
+            backdrop-filter: blur(10px);
+            padding: 35px 25px;
+            border-radius: 22px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.65);
+            max-width: 380px;
+            width: 100%;
         }
-        h1 { margin: 0 0 10px; font-size: 28px; letter-spacing: 1px; }
-        p { margin: 0 0 20px; color: #d1c4e9; font-size: 16px; }
-        audio { width: 100%; outline: none; margin-top: 10px; }
-        button {
+        h1 { 
+            margin: 0 0 8px; 
+            font-size: 28px; 
+            letter-spacing: 1px; 
+        }
+        .live-badge {
+            display: inline-block;
             background: #ff4081;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 10px;
-            cursor: pointer;
-            margin-top: 15px;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 16px;
+        }
+        .subtitle {
+            margin: 0 0 18px;
+            color: #e1bee7;
             font-size: 14px;
+            line-height: 1.4;
+        }
+        audio { 
+            width: 100%; 
+            outline: none; 
+            margin-bottom: 20px;
+        }
+        .platforms-title {
+            font-size: 13px;
+            color: #b39ddb;
+            margin-bottom: 10px;
+        }
+        .platforms-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+        .btn-platform {
+            display: block;
+            padding: 10px 8px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: bold;
+            transition: opacity 0.2s;
+        }
+        .btn-platform:hover {
+            opacity: 0.85;
+        }
+        .zvuk { background: #7c4dff; }
+        .yandex { background: #ff9800; color: #1a1a1a; }
+        .vk { background: #0077ff; }
+        .mts { background: #e30611; }
+        .btn-author {
+            display: block;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px 15px;
+            border-radius: 12px;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+        .btn-author:hover {
+            background: rgba(255, 255, 255, 0.16);
         }
     </style>
 </head>
 <body>
     <div class="player-card">
         <h1>ЗВУКОПАД FM</h1>
-        <p id="track-name">Эфир: Вдох на двоих</p>
-        <audio id="radio" controls src="Вдох на двоих.mp3"></audio>
-        <br>
-        <button onclick="nextTrack()">Следующий трек ⏭</button>
+        <div class="live-badge">🔴 ПРЯМОЙ ЭФИР 24/7</div>
+        <p class="subtitle">Первое онлайн-радио авторской ИИ-музыки</p>
+        
+        <!-- Сюда вставим ссылку на поток с MyRadio24 -->
+        <audio controls src=""></audio>
+
+        <div class="platforms-title">Слушать и поддержать авторов на площадках:</div>
+        <div class="platforms-grid">
+            <a href="https://zvuk.com" target="_blank" class="btn-platform zvuk">🎵 Звук</a>
+            <a href="https://yandex.ru" target="_blank" class="btn-platform yandex">🎧 Яндекс Музыка</a>
+            <a href="https://vk.com" target="_blank" class="btn-platform vk">💙 VK Музыка</a>
+            <a href="https://mts.ru" target="_blank" class="btn-platform mts">❤️ МТС Музыка</a>
+        </div>
+
+        <!-- Сюда позже вставим ссылку на вашего бота в MAX -->
+        <a href="#" class="btn-author">🎙 Авторам: прислать трек в ротацию</a>
     </div>
-
-    <script>
-        const tracks = [
-            { file: "Вдох на двоих.mp3", title: "Вдох на двоих" },
-            { file: "Акварелями на простынях.mp3", title: "Акварелями на простынях" }
-        ];
-        let current = 0;
-        const audio = document.getElementById("radio");
-        const label = document.getElementById("track-name");
-
-        function nextTrack() {
-            current = (current + 1) % tracks.length;
-            audio.src = tracks[current].file;
-            label.textContent = "Эфир: " + tracks[current].title;
-            audio.play();
-        }
-
-        audio.addEventListener("ended", nextTrack);
-    </script>
 </body>
 </html>
