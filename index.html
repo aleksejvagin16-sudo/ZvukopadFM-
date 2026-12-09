@@ -102,8 +102,10 @@
         <div class="live-badge">🔴 ПРЯМОЙ ЭФИР 24/7</div>
         <p class="subtitle">Первое онлайн-радио авторской ИИ-музыки</p>
         
-        <!-- Сюда вставим ссылку на поток с MyRadio24 -->
-        <audio controls src=""></audio>
+        <audio controls preload="none" playsinline>
+            <source src="https://myradio24.org" type="audio/mpeg">
+            <source src="https://myradio24.org" type="audio/mpeg">
+        </audio>
 
         <div class="platforms-title">Слушать и поддержать авторов на площадках:</div>
         <div class="platforms-grid">
@@ -113,8 +115,7 @@
             <a href="https://mts.ru" target="_blank" class="btn-platform mts">❤️ МТС Музыка</a>
         </div>
 
-        <!-- Сюда позже вставим ссылку на вашего бота в MAX -->
-        <a href="#" class="btn-author">🎙 Авторам: прислать трек в ротацию</a>
+        <a href="https://max.ru" target="_blank" class="btn-author">🎙 Авторам: прислать трек в ротацию</a>
     </div>
 </body>
 </html>
