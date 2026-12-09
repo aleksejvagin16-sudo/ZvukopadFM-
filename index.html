@@ -1,4 +1,4 @@
-Вагин (20:20):
+Вагин (20:31):
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -20,7 +20,7 @@
             box-sizing: border-box;
         }
         .player-card {
-            background: rgba(20, 10, 40, 0.82);
+            background: rgba(20, 10, 40, 0.84);
             backdrop-filter: blur(10px);
             padding: 35px 25px;
             border-radius: 22px;
@@ -83,22 +83,24 @@
         .mts { background: #e30611; }
         .btn-author {
             display: block;
+            width: 100%;
             background: rgba(255, 255, 255, 0.12);
             border: 1px solid rgba(255, 255, 255, 0.4);
             color: #ffffff;
-            text-decoration: none;
             padding: 12px 15px;
             border-radius: 12px;
             font-size: 13px;
             margin-top: 10px;
+            cursor: pointer;
         }
         .btn-author:hover {
             background: rgba(255, 255, 255, 0.2);
         }
         .bot-hint {
-            margin-top: 8px;
-            font-size: 11px;
-            color: #b39ddb;
+            margin-top: 10px;
+            font-size: 12px;
+            color: #d1c4e9;
+            line-height: 1.4;
         }
     </style>
 </head>
@@ -121,10 +123,20 @@
             <a href="https://mts.ru" target="_blank" class="btn-platform mts">❤️ МТС Музыка</a>
         </div>
 
-        <a href="https://max.ru" class="btn-author">🎙 Авторам: прислать трек в ротацию</a>
-
-Вагин (20:20):
-<div class="bot-hint">Бот в MAX: @se15310808_1_bot</div>
+Вагин (20:31):
+<button class="btn-author" onclick="copyBot()">🎙 Авторам: прислать трек в ротацию</button>
+        <div class="bot-hint" id="bot-status">
+            Если вы открыли радио в MAX — просто закройте это окно (✕), чтобы написать боту.<br>
+            Имя бота для поиска: <b>@se15310808_1_bot</b>
+        </div>
     </div>
+
+    <script>
+        function copyBot() {
+            navigator.clipboard.writeText("@se15310808_1_bot");
+            document.getElementById("bot-status").innerHTML = 
+                "✅ Имя бота <b>@se15310808_1_bot</b> скопировано!<br>Закройте это окно (✕) или вставьте имя в поиск MAX.";
+        }
+    </script>
 </body>
 </html>
