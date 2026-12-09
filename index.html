@@ -1,4 +1,3 @@
-Вагин (20:31):
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -83,24 +82,18 @@
         .mts { background: #e30611; }
         .btn-author {
             display: block;
-            width: 100%;
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(255, 255, 255, 0.4);
+            background: #2196f3;
             color: #ffffff;
-            padding: 12px 15px;
+            text-decoration: none;
+            padding: 13px 15px;
             border-radius: 12px;
-            font-size: 13px;
-            margin-top: 10px;
-            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+            margin-top: 12px;
+            box-shadow: 0 4px 15px rgba(33, 150, 243, 0.4);
         }
         .btn-author:hover {
-            background: rgba(255, 255, 255, 0.2);
-        }
-        .bot-hint {
-            margin-top: 10px;
-            font-size: 12px;
-            color: #d1c4e9;
-            line-height: 1.4;
+            background: #1e88e5;
         }
     </style>
 </head>
@@ -110,10 +103,7 @@
         <div class="live-badge">🔴 ПРЯМОЙ ЭФИР 24/7</div>
         <p class="subtitle">Первое онлайн-радио авторской ИИ-музыки</p>
         
-        <audio controls preload="none" playsinline>
-            <source src="https://myradio24.org" type="audio/mpeg">
-            <source src="https://myradio24.org" type="audio/mpeg">
-        </audio>
+        <audio id="stream" controls preload="none" playsinline></audio>
 
         <div class="platforms-title">Слушать и поддержать авторов на площадках:</div>
         <div class="platforms-grid">
@@ -123,20 +113,12 @@
             <a href="https://mts.ru" target="_blank" class="btn-platform mts">❤️ МТС Музыка</a>
         </div>
 
-Вагин (20:31):
-<button class="btn-author" onclick="copyBot()">🎙 Авторам: прислать трек в ротацию</button>
-        <div class="bot-hint" id="bot-status">
-            Если вы открыли радио в MAX — просто закройте это окно (✕), чтобы написать боту.<br>
-            Имя бота для поиска: <b>@se15310808_1_bot</b>
-        </div>
+        <a id="max-link" href="#" class="btn-author">MaxBot</a>
     </div>
 
     <script>
-        function copyBot() {
-            navigator.clipboard.writeText("@se15310808_1_bot");
-            document.getElementById("bot-status").innerHTML = 
-                "✅ Имя бота <b>@se15310808_1_bot</b> скопировано!<br>Закройте это окно (✕) или вставьте имя в поиск MAX.";
-        }
+        document.getElementById("stream").src = "https://myradio24.org" + "5967";
+        document.getElementById("max-link").href = "https://max.ru" + "se15310808_1_bot";
     </script>
 </body>
 </html>
