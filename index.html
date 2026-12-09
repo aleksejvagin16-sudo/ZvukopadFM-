@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -82,6 +83,8 @@
         .mts { background: #e30611; }
         .btn-author {
             display: block;
+            width: 100%;
+            border: none;
             background: #2196f3;
             color: #ffffff;
             text-decoration: none;
@@ -90,6 +93,7 @@
             font-size: 15px;
             font-weight: bold;
             margin-top: 12px;
+            cursor: pointer;
             box-shadow: 0 4px 15px rgba(33, 150, 243, 0.4);
         }
         .btn-author:hover {
@@ -113,12 +117,21 @@
             <a href="https://mts.ru" target="_blank" class="btn-platform mts">❤️ МТС Музыка</a>
         </div>
 
-        <a id="max-link" href="#" class="btn-author">MaxBot</a>
+        <button class="btn-author" onclick="openMaxBot()">MaxBot</button>
     </div>
 
     <script>
-        document.getElementById("stream").src = "https://myradio24.org" + "5967";
-        document.getElementById("max-link").href = "https://max.ru" + "se15310808_1_bot";
+        document.getElementById("stream").src = "https://myradio24.org" + /"5967";
+
+        function openMaxBot() {
+
+
+if (window.WebApp && typeof window.WebApp.close === "function") {
+                window.WebApp.close();
+            } else {
+                window.top.location.href = "https://max.ru" + /"se15310808_1_bot";
+            }
+        }
     </script>
 </body>
 </html>
