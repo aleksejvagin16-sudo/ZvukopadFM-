@@ -47,10 +47,26 @@
             font-size: 14px;
             line-height: 1.4;
         }
+        .white-player-box {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 10px 12px 6px;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+        }
+        .track-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #1a1a1a;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 4px;
+        }
         audio { 
             width: 100%; 
+            height: 36px;
             outline: none; 
-            margin-bottom: 20px;
         }
         .platforms-title {
             font-size: 13px;
@@ -103,7 +119,10 @@
         <div class="live-badge">🔴 ПРЯМОЙ ЭФИР 24/7</div>
         <p class="subtitle">Первое онлайн-радио авторской ИИ-музыки</p>
         
-        <audio id="radio" controls preload="none"></audio>
+        <div class="white-player-box">
+            <div class="track-title" id="now-playing">Звукопад FM — Прямой эфир</div>
+            <audio id="radio" controls preload="none"></audio>
+        </div>
 
         <div class="platforms-title">Слушать и поддержать авторов на площадках:</div>
         <div class="platforms-grid">
@@ -118,8 +137,22 @@
 
     <script>
         var p = String.fromCharCode(47);
-        document.getElementById("radio").src = "https:" + p + p + "myradio24.org" + p + "5967";
+        var base = "https:" + p + p + "myradio24.org";
+        document.getElementById("radio").src = base + p + "5967";
         document.getElementById("bot").href = "https:" + p + p + "max.ru" + p + "se15310808_1_bot";
+
+        function updateTrack() {
+            fetch(base + p + "users" + p + "5967" + p + "status.json")
+                .then(function(r) { return r.json(); })
+                .then(function(data) {
+                    if (data && data.song) {
+                        document.getElementById("now-playing").textContent = data.song;
+                    }
+                })
+                .catch(function() {});
+        }
+        updateTrack();
+        setInterval(updateTrack, 10000);
     </script>
 </body>
 </html>
