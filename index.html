@@ -113,6 +113,23 @@
         .btn-author:hover {
             background: #1e88e5;
         }
+        .btn-share {
+            display: block;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: #ffffff;
+            padding: 11px 15px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 10px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-share:hover {
+            background: rgba(255, 255, 255, 0.22);
+        }
     </style>
 </head>
 <body>
@@ -131,12 +148,13 @@
             <a href="https://zvuk.com" target="_blank" class="btn-platform zvuk">🎵 Звук</a>
             <a href="https://yandex.ru" target="_blank" class="btn-platform yandex">🎧 Яндекс Музыка</a>
             <a href="https://vk.com" target="_blank" class="btn-platform vk">💙 VK Музыка</a>
-            <a href="https://music.mts.ru" target="_blank" class="btn-platform kion">❤️ КИОН Музыка</a>
+            <a href="https://mts.ru" target="_blank" class="btn-platform kion">❤️ КИОН Музыка</a>
             <a href="https://ok.ru" target="_blank" class="btn-platform ok">🧡 Одноклассники</a>
             <a href="https://youtube.com" target="_blank" class="btn-platform yt">▶️ YouTube Музыка</a>
         </div>
 
         <a id="bot" href="#" target="_blank" class="btn-author">MaxBot</a>
+        <button id="share-btn" class="btn-share" onclick="shareRadio()">📤 Поделиться радио</button>
     </div>
 
     <script>
@@ -157,6 +175,24 @@
         }
         updateTrack();
         setInterval(updateTrack, 10000);
+
+        function shareRadio() {
+            var siteUrl = window.location.href;
+            if (navigator.share) {
+                navigator.share({
+                    title: "Звукопад FM",
+                    text: "Слушай первое онлайн-радио авторской ИИ-музыки 24/7!",
+                    url: siteUrl
+                }).catch(function() {});
+            } else {
+                navigator.clipboard.writeText(siteUrl);
+                var btn = document.getElementById("share-btn");
+                btn.textContent = "✅ Ссылка скопирована!";
+                setTimeout(function() {
+                    btn.textContent = "📤 Поделиться радио";
+                }, 2500);
+            }
+        }
     </script>
 </body>
 </html>
